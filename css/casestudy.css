@@ -196,3 +196,5 @@
 .cs-table td { color: #555; }
 .cs-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 28px; }
 .cs-card { background: #f8f8f8; border-radius: 16px; padding: 18px 18px 20px; }
+
+.cs-table tbody th{white-space:normal;min-width:120px}

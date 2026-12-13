@@ -1,3 +1,4 @@
 .DS_Store
 .vscode/
-.claude/serve.py
+.claude/
+serve.py

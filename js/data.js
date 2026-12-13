@@ -309,6 +309,130 @@ const PROJECTS = [
     links: []
   },
 
+  /* ── Between the Lines ──────────────────────────────────────────────────── */
+  {
+    id: 'between-the-lines',
+    title: 'Between the Lines',
+    cardLine: 'A transcript that shows where AI might be wrong',
+    tagline: 'A Transcription Tool That Helps United Nations Analysts See, Hear and Verify Where AI Might Be Wrong',
+    tags: ['ai', 'research', 'ux'],
+    role: 'Testing and implications, team of 5',
+    year: 'Fall 2026',
+    focus: 'Human–AI interaction, AI transparency, UX research',
+    tools: 'Figma Make, Claude Code',
+    question: 'How might we help United Nations analysts identify and verify potentially inaccurate AI transcripts?',
+    overview: [
+      'Between the Lines is a prototype extension for UN Web TV that makes AI transcription uncertainty visible. It flags the words the AI is unsure about, lets analysts replay each flagged line in context, and keeps a human in charge of every correction.',
+      'It was made in the **AI + Information Futures Studio**, a collaboration between The New School Innovation Center and the United Nations DPPA Innovation Cell, and presented to United Nations DPPA practitioners in December 2026.'
+    ],
+    sections: [
+      {
+        heading: 'Problem',
+        body: [
+          'AI transcripts and captions are now part of how United Nations meetings are recorded and shared. When they are wrong, they are wrong confidently, and the stakes are high.'
+        ],
+        cards: [
+          { title: 'Misrepresentation', text: 'An AI caption falsely attributed the word “genocide” to a delegate during a live broadcast.' },
+          { title: 'Hidden uncertainty', text: 'Platforms hide confidence scores, so inaccurate captions look just as trustworthy as accurate ones.' }
+        ]
+      },
+      {
+        heading: 'Insights',
+        body: ['Our research into the current state of AI transcription shaped three principles for the design.'],
+        cards: [
+          { title: 'AI flattens nuance', text: 'Translations can keep literal meaning while losing metaphor, tone, intent and cultural context, especially in diplomacy.' },
+          { title: 'Fluency is not accuracy', text: 'AI transcripts sound convincing even when the meaning has changed, which makes errors hard to spot.' },
+          { title: 'Human judgment is essential', text: 'In sensitive contexts AI cannot replace the understanding and accountability of professional interpreters.' }
+        ]
+      },
+      {
+        heading: 'Concept',
+        body: [
+          'An AI-powered extension for UN Web TV that sits beside the video. It is designed for **United Nations analysts**, who rely on accurate transcripts for analysis, reporting and decisions. Corrections are reserved for authenticated United Nations interpreters and certified language professionals.'
+        ],
+        list: [
+          '**Colour-coded flags** mark uncertain words by type: misrepresentation, acronym and capitalization, or grammatical error.',
+          '**Confidence scores** show how sure the AI was about each flagged line.',
+          '**Language tools** clarify vocabulary, acronyms and pronunciation.',
+          '**Professional oversight** turns the transcript into something to check, not something to trust blindly.'
+        ]
+      },
+      {
+        heading: 'How It Works',
+        steps: [
+          { title: 'Transcribe', text: 'The AI transcribes the press conference live, line by line.' },
+          { title: 'Flag', text: 'Uncertain words are highlighted and grouped by error type, with a confidence score.' },
+          { title: 'Review', text: 'The analyst works through each issue, comparing the AI transcript with a suggested correction.' },
+          { title: 'Approve', text: 'Each fix is approved, edited or marked “Not an error” before the transcript is final.' }
+        ]
+      },
+      {
+        heading: 'Testing & Evolution',
+        body: [
+          'We tested the prototype with a real recording: a UN Web TV press conference by the Secretary-General at COP31. What we learned changed the design.'
+        ],
+        table: {
+          head: ['What we learned', 'What changed'],
+          rows: [
+            ['Highlighting words was not enough. Analysts needed to hear the recording to judge it.', '**Replay it slowly:** every flagged line can be heard again, in context.'],
+            ['One misheard word can repeat many times: “COP” was wrong in 6 places.', 'Flags are grouped by type, so a repeated error can be found and fixed together.'],
+            ['Errors are not only about words. The AI also gets the speaker wrong.', '**Human sign-off:** an analyst approves each fix or marks it “Not an error” before the transcript is final.']
+          ]
+        }
+      },
+      {
+        heading: 'Implications',
+        body: [
+          'The real risk is not a visible error. It is a confident AI transcript that is wrong without anyone noticing. Between the Lines keeps a human in charge: the AI suggests, the analyst decides.'
+        ],
+        list: [
+          '**Limit:** it can only flag what the AI knows it is unsure about. Confident mistakes can still slip through.',
+          '**Limit:** we tested it on one English-language press conference only.',
+          '**Open question:** who is accountable when an approved transcript is still wrong?',
+          '**Open question:** how does this scale to multilingual meetings and live interpretation?'
+        ]
+      },
+      {
+        heading: 'Takeaway',
+        body: ['A confident transcript is still something to verify.'],
+        steps: [
+          { title: 'Pause', text: 'Notice what needs checking.' },
+          { title: 'Replay', text: 'Listen again in context.' },
+          { title: 'Verify', text: 'Check before you share.' }
+        ]
+      },
+      {
+        heading: 'My Role',
+        body: [
+          'Between the Lines was made by Zoe, Radhika, Sophia, Chris and Feiyu. I led the **Testing & Evolution** and **Implications & Critical Questions** parts of the project, and presented both at the final review with United Nations DPPA practitioners.'
+        ]
+      },
+      {
+        heading: 'Contributions',
+        intro: 'This work contributes:',
+        numbered: [
+          'A pattern for showing AI transcription uncertainty at the level of the word, sorted by type of error.',
+          'A review workflow where the AI suggests and a professional decides, with replay in context.',
+          'Evidence from testing on a real United Nations press conference about how and where AI transcripts fail.'
+        ],
+        note: 'Video reference: UN Web TV, Press conference of the Secretary-General, COP31. Prototype built in Figma Make; product tour built with Claude Code.'
+      },
+      {
+        heading: 'Reflection',
+        body: [
+          'This project connected directly to my research on AI uncertainty. Testing with real footage taught us that seeing a flag is not the same as being able to judge it: people needed to hear the moment again. Trustworthy AI tools should make human judgment part of the process, not an afterthought.'
+        ]
+      }
+    ],
+    coverImage: 'assets/digital/projects/project-12/review.jpg',
+    images: [
+      { src: 'assets/digital/projects/project-12/review.jpg', caption: '' },
+      { src: 'assets/digital/projects/project-12/live-panel.jpg', after: 'How It Works', half: true, caption: 'Live transcript: uncertain words are flagged as the speech plays.' },
+      { src: 'assets/digital/projects/project-12/correction.jpg', after: 'How It Works', half: true, caption: 'Review: the analyst compares the AI transcript with a suggested fix and approves it.' }
+    ],
+    links: [{ text: 'View Prototype', url: 'https://casual-spin-29248110.figma.site/' }]
+  },
+
   /* ── TellAi ─────────────────────────────────────────────────────────────── */
   {
     id: 'tellai',
