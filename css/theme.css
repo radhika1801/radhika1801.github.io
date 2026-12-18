@@ -1,5 +1,5 @@
 /* =============================================================================
-   theme.css — Site-wide styles, matched to the reference layout.
+   theme.css: Site-wide styles, matched to the reference layout.
 
    Measured from the reference at a 1024px-wide window, then expressed in vw
    so everything scales with the window the same way:
@@ -374,3 +374,145 @@ body { font-family: var(--sans); font-weight: 500; letter-spacing: -0.01em; colo
   .ab-row { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (max-width: 560px) { .ab-threads, .ab-facts { grid-template-columns: 1fr; } .ab-facts > div { padding-left: 0; border-left: 0; } }
+
+/* ===== Project page: breadcrumb, side contents, one text size ===== */
+.cs-crumbs { display: flex; gap: 8px; align-items: center; font-family: var(--sans); font-size: 15px; font-weight: 500; color: var(--light-grey); margin: 0 0 18px; }
+.cs-crumbs a { color: var(--light-grey); text-decoration: none; }
+.cs-crumbs a:hover { color: var(--dark); }
+.cs-crumbs span:last-child { color: var(--dark); }
+.cs-toc { position: fixed; top: 140px; left: max(24px, calc((100vw - var(--col)) / 2 - 232px)); width: 184px; z-index: 150; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+.cs-toc.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.cs-toc-inner { display: flex; flex-direction: column; border-left: 1px solid #e4e4e4; }
+.cs-toc a { font-family: var(--sans); font-size: 14px; font-weight: 500; line-height: 1.35; color: #a3a3a3; text-decoration: none; padding: 6px 0 6px 16px; margin-left: -1px; border-left: 1px solid transparent; transition: color .2s, border-color .2s; }
+.cs-toc a:hover { color: #0c0c0c; }
+.cs-toc a.is-active { color: #0c0c0c; border-left-color: #0c0c0c; }
+.cs-toc a.cs-toc-top { margin-top: 14px; color: #b8b8b8; font-size: 13px; }
+@media (max-width: 1180px) { .cs-toc { display: none; } }
+.cs-lead p { font-size: var(--t-body) !important; line-height: 1.55 !important; letter-spacing: -0.01em !important; color: var(--dark) !important; }
+.cs-question { font-size: var(--t-body) !important; line-height: 1.55 !important; }
+
+
+/* =============================================================================
+   TYPE, COLOR + SECTION NAV  (Dec 2026)
+     Newsreader (serif, 500)   titles, section headings, statements
+     Satoshi    (sans, 300/400/500) body, nav, labels, captions
+     Two text colors only, no grey:
+       --dark    near-black for reading text
+       --accent  cobalt ink for everything secondary (labels, captions,
+                 subtitles, side nav, highlights). A project can set its own
+                 with `accent: '#hex'` in js/data.js.
+   ============================================================================= */
+:root {
+  --sans:  'Satoshi', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Newsreader', Georgia, serif;
+  --font: var(--sans); --font-display: var(--serif);
+  --dark: #111111;
+  --accent: #3341b8;
+  --grey: var(--accent); --light-grey: var(--accent);
+  --ink: var(--dark); --sub: var(--accent); --faint: var(--accent); --muted: var(--accent);
+}
+
+/* reading text: Satoshi, near-black */
+body, .cs-body, .cs-body p, .cs-body li, .cs-lead p, .info-bio p, .ab-bio p, .ab-text,
+.ab-card p, .ab-row p:not(.ab-sub), .ab-now-card p:last-child, .cs-fact-text, .cs-note,
+.meta-text {
+  font-family: var(--sans) !important; font-weight: 400 !important;
+  letter-spacing: 0 !important; color: var(--dark) !important;
+}
+body { font-weight: 400; }
+.cs-body strong { font-weight: 500; color: var(--dark); }
+
+/* secondary text: the accent, never grey */
+.cs-subtitle, .meta-label, .ab-label, .cs-caption, .cs-intro, .cs-step-text, .cs-scale-text,
+.project-card-line, .info-bio .location, .series-count, .footer-text, .info-connect-label,
+.ab-num, .ab-when, .ab-sub, .cv-when, .cv-sub, .cs-table thead th, .cs-crumbs, .cs-crumbs a,
+.hero-headline, .hero-headline .s1, .ab-statement, .cs-missing {
+  font-family: var(--sans); color: var(--accent) !important;
+}
+.hero-headline .hl, .ab-statement .hl, .cs-crumbs span:last-child { color: var(--dark) !important; }
+.cs-scale-seg.t2 .meta-label, .cs-scale-seg.t2 .cs-scale-text { color: #fff !important; }
+.meta-pill { font-family: var(--sans); font-weight: 400; color: var(--dark); }
+
+/* serif display */
+.cs-title, .cs-h2, .hero-headline, .ab-statement, .ab-h2, .ab-now-card h3,
+.info-display-heading, .info-bio p:first-child, .cs-fact-num, .cs-question, .ab-question {
+  font-family: var(--serif) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
+}
+.cs-title  { font-size: clamp(46px, 5.4vw, 84px); line-height: 1.02; color: var(--dark); }
+.cs-h2, .ab-h2 { font-size: clamp(30px, 2.6vw, 42px); line-height: 1.1; color: var(--dark); }
+.cs-question, .ab-question { font-style: italic; font-weight: 400 !important; font-size: clamp(22px, 1.9vw, 28px) !important; line-height: 1.3 !important; color: var(--accent) !important; }
+.cs-subtitle { font-weight: 400; }
+
+/* card and step titles: same family as the body, one step up */
+.cs-step-title, .cs-scale-title, .cs-sub strong, .ab-card h3, .ab-row h3 {
+  font-family: var(--sans) !important; font-weight: 500 !important; letter-spacing: 0 !important; color: var(--dark);
+}
+
+/* top bar */
+.nav-logo, .nav-links a, .nav-links a.active { font-family: var(--sans); font-weight: 400; color: var(--dark); }
+
+/* section nav: shown as soon as the page opens */
+.cs-toc { opacity: 1 !important; transform: none !important; pointer-events: auto !important; top: 120px; }
+.cs-toc-inner { border-left: 0; gap: 2px; }
+.cs-toc a {
+  font-family: var(--sans); font-size: 14px; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.3;
+  color: var(--dark); opacity: 1; padding: 9px 0 9px 18px; margin-left: 0; border-left: 0;
+  position: relative; transition: opacity .2s, color .2s;
+}
+.cs-toc a::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px;
+  margin-top: -4px; border-radius: 2px; background: var(--accent);
+  opacity: 0; transform: scale(.4); transition: opacity .2s, transform .2s;
+}
+.cs-toc a:hover { color: var(--accent); }
+.cs-toc a.is-active { opacity: 1; color: var(--accent); font-weight: 500; border-left-color: transparent; }
+.cs-toc a.is-active::before { opacity: 1; transform: none; }
+.cs-toc a.cs-toc-top { margin-top: 18px; font-size: 12px; color: var(--accent); opacity: .8; }
+
+/* hover: always the accent, never a faded grey */
+.nav-logo:hover, .nav-links a:hover, .cs-crumbs a:hover, .cs-link:hover { color: var(--accent) !important; opacity: 1 !important; }
+.nav-logo { color: var(--dark) !important; }
+.cs-table td, .cs-table th[scope="row"] { color: var(--dark) !important; font-family: var(--sans); }
+
+/* home intro + info statement: one color, centered, calm serif */
+.hero-inner { width: min(1040px, 90vw); margin: 0 auto; text-align: center; }
+.hero-headline, .hero-headline .hl, .hero-headline .s1,
+.ab-statement, .ab-statement .hl {
+  color: var(--dark) !important;
+  font-family: var(--serif) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em !important;
+}
+.hero-headline { font-size: clamp(20px, 1.9vw, 28px) !important; line-height: 1.35 !important; text-align: center; text-wrap: balance; }
+
+/* research question: serif italic like the headings, not a sans italic */
+.cs-question, .cs-lead .cs-question, .cs-lead p.cs-question {
+  font-family: var(--serif) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-size: clamp(24px, 2vw, 30px) !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--dark) !important;
+}
+
+/* blue is for navigation only (top bar hover, side contents). All text is near-black. */
+.cs-subtitle, .meta-label, .ab-label, .cs-caption, .cs-intro, .cs-step-text, .cs-scale-text,
+.project-card-line, .info-bio .location, .series-count, .footer-text, .info-connect-label,
+.ab-num, .ab-when, .ab-sub, .cv-when, .cv-sub, .cs-table thead th, .cs-crumbs, .cs-crumbs a,
+.cs-missing, .cs-link, .cs-body a, .ab-links a {
+  color: var(--dark) !important;
+}
+.cs-subtitle { font-weight: 300 !important; }
+.meta-label, .cs-table thead th, .ab-label, .ab-when, .cv-when { font-weight: 500 !important; }
+.cs-caption, .project-card-line, .ab-sub, .cv-sub { font-weight: 300 !important; }
+.cs-crumbs a:hover { color: var(--accent) !important; }
+.ab-links a:hover { color: #fff !important; }
+
+/* lists: no bullets, each item reads as its own short line */
+.cs-list, .cs-body ul { list-style: none !important; padding-left: 0 !important; margin-left: 0 !important; }
+.cs-list li, .cs-body ul li { padding-left: 0 !important; margin: 0 0 0.75em; }
+.cs-list li::before, .cs-list li::marker, .cs-body ul li::before { content: none !important; display: none !important; }

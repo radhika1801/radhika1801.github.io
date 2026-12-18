@@ -1,5 +1,5 @@
 /* =============================================================================
-   data.js — All site content lives here. Edit this file to update the site.
+   data.js: All site content lives here. Edit this file to update the site.
 
    TO ADD A PROJECT:
    1. Copy an existing entry, give it a unique `id`.
@@ -167,7 +167,7 @@ const PROJECTS = [
     tags: ['ai', 'research', 'data-visualization'],
     role: 'Designer, developer & researcher',
     year: 'Dec 2026, 1 week solo project',
-    focus: 'Human–AI interaction, AI trust, data visualization',
+    focus: 'Human-AI interaction, AI trust, data visualization',
     tools: 'HTML, CSS, JavaScript, Canvas API, Claude API',
     question: 'Does a language model know when it doesn’t know, and can an interface make that knowledge usable for people?',
     overview: [
@@ -189,14 +189,14 @@ const PROJECTS = [
       {
         heading: 'Related Work',
         body: [
-          'Machine-learning research asks whether a model’s uncertainty can be measured. Human–computer interaction research asks whether showing uncertainty changes how people behave. This project sits between the two.'
+          'Machine-learning research asks whether a model’s uncertainty can be measured. Human-computer interaction research asks whether showing uncertainty changes how people behave. This project sits between the two.'
         ],
         table: {
           head: ['Study', 'Finding', 'How it is used here'],
           rows: [
             ['Kadavath et al., 2022', 'Large models are fairly well calibrated on multiple-choice questions and can predict whether they know an answer, but this transfers only partly to new tasks.', 'Calibration tests it on free-form answers.'],
             ['Lin, Hilton & Evans, 2022', 'Models can state their confidence in words, and those levels can be well calibrated.', 'Confidence is asked for as a plain probability.'],
-            ['Xiong et al., ICLR 2024', 'Asked directly, models tend to be overconfident, mostly answering 80–100%. Checking agreement across answers works better.', 'The reason Echo checks behavior, not just words.'],
+            ['Xiong et al., ICLR 2024', 'Asked directly, models tend to be overconfident, mostly answering 80 to 100%. Checking agreement across answers works better.', 'The reason Echo checks behavior, not just words.'],
             ['Farquhar et al., Nature 2024', 'Made-up answers can be caught by sampling several answers, grouping them by meaning and measuring the spread (semantic entropy).', 'Echo is a five-sample version.'],
             ['Kim et al., FAccT 2024', 'In a study with 404 participants, first-person hedges such as “I’m not sure, but…” reduced overreliance on AI answers.', 'Showing uncertainty changes behavior, so its design matters.']
           ]
@@ -318,7 +318,7 @@ const PROJECTS = [
     tags: ['ai', 'research', 'ux'],
     role: 'Testing and implications, team of 5',
     year: 'Fall 2026',
-    focus: 'Human–AI interaction, AI transparency, UX research',
+    focus: 'Human-AI interaction, AI transparency, UX research',
     tools: 'Figma Make, Claude Code',
     question: 'How might we help United Nations analysts identify and verify potentially inaccurate AI transcripts?',
     overview: [

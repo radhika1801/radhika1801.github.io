@@ -1,5 +1,5 @@
 /* =============================================================================
-   project.js — Project case-study renderer (project.html)
+   project.js: Project case-study renderer (project.html)
 
    Same structure as the reference layout:
      title, subtitle, hero, info box (Role / When / Focus / Tools as pills),
@@ -47,7 +47,8 @@
 
   var p = PROJECTS.find(function (x) { return x.id === getParam('id'); });
   if (!p) { article.innerHTML = '<p class="cs-missing">Project not found.</p>'; return; }
-  document.title = p.title + ' — Radhika Malpani';
+  document.title = p.title + ' | Radhika Malpani';
+  if (p.accent) document.documentElement.style.setProperty('--accent', p.accent);  // optional per-project nav color
 
   var imgs = (p.images && p.images.length) ? p.images.slice() : [{ src: p.coverImage }];
   var hero = imgs.shift();
@@ -74,6 +75,7 @@
   }).join('');
 
   var html = [
+    '<nav class="cs-crumbs" aria-label="Breadcrumb"><a href="index.html">Projects</a><span aria-hidden="true">/</span><span>' + esc(p.title) + '</span></nav>',
     '<h1 class="cs-title">' + esc(p.title) + '</h1>',
     p.tagline ? '<p class="cs-subtitle">' + esc(p.tagline) + '</p>' : '',
     '<div class="cs-hero">' + media(hero, p.title) + '</div>',
@@ -81,8 +83,11 @@
     links ? '<div class="cs-links">' + links + '</div>' : ''
   ];
 
+  var toc = [];
   function section (heading, inner) {
-    var out = '<section class="cs-section"><h2 class="cs-h2">' + esc(heading) + '</h2>' +
+    var id = 'sec-' + String(heading).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    toc.push({ id: id, label: String(heading).replace(/:$/, '') });
+    var out = '<section class="cs-section" id="' + id + '"><h2 class="cs-h2">' + esc(heading) + '</h2>' +
               '<div class="cs-body">' + inner + '</div></section>';
     if (placed[heading]) out += mediaGroup(placed[heading], p.title);
     return out;
@@ -91,7 +96,7 @@
   // ── Overview ──────────────────────────────────────────────────────────────
   var ov = '<div class="cs-lead">' + paras(p.overview || p.description) + '</div>';
   if (p.question) ov += '<p class="cs-question">' + esc(p.question) + '</p>';
-  html.push(section('Overview:', ov));
+  html.push(section('Overview', ov));
   if (placed['Overview']) html.push(mediaGroup(placed['Overview'], p.title));
 
   // ── Sections ──────────────────────────────────────────────────────────────
@@ -102,9 +107,9 @@
     if (s.list) inner += '<ul class="cs-list">' + s.list.map(function (li) { return '<li>' + inline(li) + '</li>'; }).join('') + '</ul>';
     if (s.numbered) {
       if (s.intro) inner += '<p class="cs-intro">' + inline(s.intro) + '</p>';
-      inner += '<ol class="cs-numbered">' + s.numbered.map(function (li, i) {
-        return '<li><span class="n">' + pad(i + 1) + '.</span><span>' + inline(li) + '</span></li>';
-      }).join('') + '</ol>';
+      inner += '<ul class="cs-list">' + s.numbered.map(function (li) {
+        return '<li>' + inline(li) + '</li>';
+      }).join('') + '</ul>';
     }
     if (s.scale) {
       inner += '<div class="cs-scale" style="grid-template-columns:repeat(' + s.scale.zones.length + ',1fr)">' +
@@ -122,7 +127,7 @@
     }
     if (s.steps) {
       inner += '<ol class="cs-steps">' + s.steps.map(function (st, i) {
-        return '<li class="cs-step"><div class="meta-label">' + pad(i + 1) + '</div>' +
+        return '<li class="cs-step">' +
                '<div class="cs-step-title">' + esc(st.title) + '</div>' +
                '<div class="cs-step-text">' + esc(st.text) + '</div></li>';
       }).join('') + '</ol>';
@@ -145,5 +150,31 @@
   });
 
   if (tail.length) html.push(mediaGroup(tail, p.title));
+  var tocHtml = '<nav class="cs-toc" aria-label="Sections"><div class="cs-toc-inner">' +
+    toc.map(function (t) { return '<a href="#' + t.id + '" data-id="' + t.id + '">' + esc(t.label) + '</a>'; }).join('') +
+    '<a href="#top" class="cs-toc-top">Back to top &uarr;</a></div></nav>';
+  var metaEnd = html.findIndex(function (h) { return h.indexOf('project-meta-card') > -1; });
+  html.splice(metaEnd + 2, 0, tocHtml);
   article.innerHTML = html.join('\n');
+
+  // ── Section nav: highlight the section in view, smooth scroll ─────────────
+  (function () {
+    var nav = article.querySelector('.cs-toc'); if (!nav) return;
+    var links = [].slice.call(nav.querySelectorAll('a[data-id]'));
+    var navH = function () { var n = document.querySelector('.nav-wrap'); return (n ? n.offsetHeight : 64) + 28; };
+    var metaCard = article.querySelector('.project-meta-card');
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (!a) return; e.preventDefault();
+      if (a.classList.contains('cs-toc-top')) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      var t = document.getElementById(a.getAttribute('data-id')); if (!t) return;
+      window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - navH(), behavior: 'smooth' });
+    });
+    function update () {
+      var y = navH() + 40, cur = links[0];
+      links.forEach(function (a) { var t = document.getElementById(a.getAttribute('data-id')); if (t && t.getBoundingClientRect().top <= y) cur = a; });
+      links.forEach(function (a) { a.classList.toggle('is-active', a === cur); });
+      nav.classList.toggle('is-visible', !metaCard || metaCard.getBoundingClientRect().bottom < 120);
+    }
+    window.addEventListener('scroll', update, { passive: true }); update();
+  })();
 })();

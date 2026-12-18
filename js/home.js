@@ -1,5 +1,5 @@
 /* =============================================================================
-   home.js — Project grid rendering (index.html)
+   home.js: Project grid rendering (index.html)
 
    Reads the PROJECTS array from data.js and renders cards into #projectGrid.
    Card caption: TITLE: card line (uses `cardLine`, falls back to `tagline`).

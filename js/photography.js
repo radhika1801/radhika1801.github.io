@@ -110,7 +110,7 @@
     svStrip.innerHTML = '';
   }
 
-  // Browser back button — close viewer instead of leaving the page
+  // Browser back button: close viewer instead of leaving the page
   window.addEventListener('popstate', function () {
     if (viewer.classList.contains('open')) closeViewer();
   });

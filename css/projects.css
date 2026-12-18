@@ -1,5 +1,5 @@
 /* =============================================================================
-   projects.css — Home grid, project cards, project detail, info page
+   projects.css: Home grid, project cards, project detail, info page
    ============================================================================= */
 
 /* ── Hero ─────────────────────────────────────────────────────────────────────── */
@@ -85,7 +85,7 @@
   gap: 56px 32px;
 }
 
-/* Scroll reveal — starts hidden */
+/* Scroll reveal: starts hidden */
 .project-card {
   display: block;
   background: none;
